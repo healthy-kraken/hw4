@@ -1,16 +1,30 @@
-<h1><%= @place["name"] %></h1>
-
-<p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0"><%= @place["name"] %></h1>
   <a href="/entries/new?place_id=<%= @place["id"] %>" class="btn btn-primary">New Post</a>
-</p>
+</div>
 
-<h2>My Entries</h2>
-<% for entry in @entries %>
-  <h3><%= entry["title"] %></h3>
-  <h4><%= entry["occurred_on"] %></h4>
-  <p><%= entry["description"] %></p>
+<h2 class="mb-3">My Entries</h2>
+
+<% if @entries.empty? %>
+  <p class="text-muted">No entries yet. Add your first post!</p>
+<% else %>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <% for entry in @entries %>
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= entry["title"] %></h5>
+            <p class="card-text"><%= entry["description"] %></p>
+          </div>
+          <div class="card-footer text-muted">
+            <%= entry["occurred_on"] %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
 <% end %>
 
-<p>
-  <a href="/places">Back to All Places</a>
+<p class="mt-4">
+  <a href="/places" class="btn btn-outline-secondary">Back to All Places</a>
 </p>
