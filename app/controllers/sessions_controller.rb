@@ -8,7 +8,7 @@ class SessionsController < ApplicationController
     if @user.nil?
       flash["notice"] = "Email doesn't exist."
       redirect_to "/login"
-    elsif @user["password"] != params["password"]
+    elsif !BCrypt::Password.new(@user["password"]).is_password?(params["password"])
       flash["notice"] = "Password is incorrect."
       redirect_to "/login"
     else
